@@ -1,48 +1,55 @@
+# MIX_large: batch 32, 16 updates/epoch. Patience 50 = 800 updates.
+# EarlyStop resets its counter through epoch 78: earliest stop at 128, cap at 160.
 mate:
-  seed: 2021
+  seed: 42
   device: cuda:0
-  experiment: CALCE_ExternalLinear_seed2021
-  epochs: 100
+  experiment: THCBatteryV2_6
+  epochs: 200
+  lr: 0.0005
+  save_stopping_checkpoint: true
 task:
   type: BatteryLifeRun
+
+hook:
+  - type: print_batch_log
+    params:
+      interval: 100
+
 runtime:
   type: accelerator
   name: accelerator
   params:
     device: '@device'
 datafactory:
-  type: BatteryLifeDatasetFactory
+  type: BatteryLifeXQDateset
   params:
-    dataset: CALCE
-    batch_size: 16
-    num_workers: 8
+    dataset: MIX_large
     root_path: datasets/batteryLife
-    seq_len: 1
-    eval_cycle_min: 1
-    eval_cycle_max: 100
-    charge_discharge_len: 300
     early_cycle_threshold: 100
+    batch_size: 32
     weighted_loss: false
+    num_workers: 2
+    log_eol: true
 model:
-  type: ExternalLinear
+  type: THCBatteryV2.6
   name: model
   params:
-    charge_discharge_length: 300
-    early_cycle_threshold: 100
+    datafactory: '@datafactory'
 optimizers:
   type: adamBuilder
   name: optimizer
   params:
     model: '@model'
-    lr: 0.0001
+    lr: '@lr'
 schedulers:
   type: oneCycleLRBuilder
   name: scheduler
   params:
     train_epochs: '@epochs'
-    max_lr: 0.0001
+    max_lr: '@lr'
+    pct_start: 0.04
 loss:
-  type: mse
+  type: l1
 metric:
 - type: mape
 - type: accuracy
@@ -56,7 +63,7 @@ metric:
 - type: rmse
 - type: mae
 validate:
-  type: batteryLifeValidate
+  type: batteryLifeLogEolValidate
   params:
     used_metric:
       mape: '@mape'
@@ -69,7 +76,7 @@ others:
   name: early_stop
   params:
     enable: true
-    patience: 5
-    least_epoch: 5
+    patience: 50
+    least_epoch: 60
     monitor: mape
     which_is_better: less

@@ -7,6 +7,11 @@ mate:
 task:
   type: BatteryLifeEvaluate
 
+hook:
+  - type: print_batch_log
+    params:
+      interval: 100
+
 runtime:
   type: accelerator
   name: accelerator

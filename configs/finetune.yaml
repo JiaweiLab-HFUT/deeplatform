@@ -12,7 +12,7 @@ task:
 hook:
   - type: print_batch_log
     params:
-      interval: 50
+      interval: 100
 
 runtime:
   type: accelerator

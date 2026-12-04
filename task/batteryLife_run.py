@@ -96,6 +96,9 @@ class BatteryLifeRun(Task):
                 accelerator.set_trigger()
             if accelerator.check_trigger():
                 break
+        if getattr(context, "save_stopping_checkpoint", False):
+            self.save_checkpoint(model, self.checkpoint_path, accelerator)
+            self.save_best_result(accelerator, epoch + 1, train_result, vali_result,test_result, test_predictions)
         hooks.emit('after_train', context)
 
     def save_checkpoint(self, model, checkpoint_path, accelerator = None):
