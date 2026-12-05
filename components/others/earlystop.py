@@ -1,3 +1,11 @@
+'''
+Author: CornfieldStar cornfield_star@outlook.com
+Date: 2026-10-18 22:27:35
+LastEditors: CornfieldStar cornfield_star@outlook.com
+LastEditTime: 2026-12-05 10:33:03
+FilePath: /hai/workspace/deeplatform/components/others/earlystop.py
+Description: 这是默认配置，请设置 fileheader.customMade。
+'''
 from core.register.registryhub import R
 
 

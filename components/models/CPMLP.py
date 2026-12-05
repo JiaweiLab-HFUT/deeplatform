@@ -44,14 +44,14 @@ class Model(nn.Module):
             [MLPBlock(self.d_model, self.d_ff, self.d_model, self.drop_rate) for _ in range(self.d_layers)])
         self.head_output = nn.Linear(self.d_model, 1)
 
-    def forward(self, cycle_curve_data, curve_attn_mask, return_embedding=False):
+    def forward(self, cycle_curve_data, curve_attn_mask, return_embedding=False, knowldege = False):
         '''
         cycle_curve_data: [B, early_cycle, fixed_len, num_var]
         curve_attn_mask: [B, early_cycle]
         '''
         # tmp_curve_attn_mask = curve_attn_mask.unsqueeze(-1).unsqueeze(-1) * torch.ones_like(cycle_curve_data)
         # cycle_curve_data[tmp_curve_attn_mask==0] = 0 # set the unseen data as zeros
-
+        hidden_features = []
         cycle_curve_data = self.intra_flatten(cycle_curve_data)  # [B, early_cycle, fixed_len * num_var]
         cycle_curve_data = self.intra_embed(cycle_curve_data)
         for i in range(self.e_layers):
@@ -60,10 +60,12 @@ class Model(nn.Module):
         cycle_curve_data = self.inter_flatten(cycle_curve_data)  # [B, d_model]
         for i in range(self.d_layers):
             cycle_curve_data = self.inter_MLP[i](cycle_curve_data)  # [B, d_model]
-            # hidden_features.append(cycle_curve_data)
+            hidden_features.append(cycle_curve_data)
 
         preds = self.head_output(F.relu(cycle_curve_data))
         if return_embedding:
             return preds, cycle_curve_data
+        if knowldege:
+            return preds, hidden_features
         else:
             return preds

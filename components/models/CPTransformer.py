@@ -58,13 +58,14 @@ class Model(nn.Module):
         self.inter_flatten = nn.Flatten(start_dim=1)
         self.projection = nn.Linear(d_model * self.early_cycle_threshold, output_num)
 
-    def forward(self, cycle_curve_data, curve_attn_mask, return_embedding=False):
+    def forward(self, cycle_curve_data, curve_attn_mask, return_embedding=False, knowledge = False):
         '''
         cycle_curve_data: [B, early_cycle, fixed_len, num_var]
         curve_attn_mask: [B, early_cycle]
         '''
         # tmp_curve_attn_mask = curve_attn_mask.unsqueeze(-1).unsqueeze(-1) * torch.ones_like(cycle_curve_data)
         # cycle_curve_data[tmp_curve_attn_mask==0] = 0 # set the unseen data as zeros
+        hidden_features = []
         cycle_curve_data = self.intra_flatten(cycle_curve_data) # [B, early_cycle, fixed_len * num_var]
         cycle_curve_data = self.intra_embed(cycle_curve_data)
         for i in range(self.e_layers):
@@ -76,9 +77,12 @@ class Model(nn.Module):
         curve_attn_mask = curve_attn_mask==0 # set True to mask
         for layer in self.inter_TransformerEncoder.attn_layers:
             cycle_curve_data, attns = layer(cycle_curve_data, attn_mask=curve_attn_mask)
+            hidden_features.append(cycle_curve_data)
         output = self.dropout(cycle_curve_data)
         output = output.reshape(output.shape[0], -1)  # (batch_size, L * d_model)
         preds = self.projection(output)  # (batch_size, num_classes)
         if return_embedding:
             return preds, output
+        if knowledge:
+            return preds, hidden_features
         return preds
