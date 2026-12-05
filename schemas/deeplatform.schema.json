@@ -1,0 +1,1947 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Deeplatform 实验配置",
+  "description": "由 python -m tools.component_catalog json-schema 生成。新增组件或修改构造参数后请重新生成。引用解析、名称冲突、依赖环和组件业务约束仍由运行时检查。",
+  "type": "object",
+  "properties": {
+    "mate": {
+      "type": "object",
+      "description": "实验元数据；除 seed 和 experiment 外，可添加不与注册域或保留名冲突的字段。",
+      "properties": {
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "experiment": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "seed",
+        "experiment"
+      ],
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S",
+        "not": {
+          "anyOf": [
+            {
+              "pattern": "^__[eE][xX][pP][eE][rR][iI][mM][eE][nN][tT]_[pP][aA][tT][hH]__$(?![\\s\\S])"
+            },
+            {
+              "pattern": "^_[mM][eE][mM][oO][rR][yY]$(?![\\s\\S])"
+            },
+            {
+              "pattern": "^_[sS][cC][oO][pP][eE]$(?![\\s\\S])"
+            },
+            {
+              "pattern": "^[dD][aA][tT][aA][fF][aA][cC][tT][oO][rR][yY]$(?![\\s\\S])"
+            },
+            {
+              "pattern": "^[hH][oO][oO][kK]$(?![\\s\\S])"
+            },
+            {
+              "pattern": "^[lL][oO][sS][sS]$(?![\\s\\S])"
+            },
+            {
+              "pattern": "^[mM][eE][tT][rR][iI][cC]$(?![\\s\\S])"
+            },
+            {
+              "pattern": "^[mM][oO][dD][eE][lL]$(?![\\s\\S])"
+            },
+            {
+              "pattern": "^[oO][pP][tT][iI][mM][iI][zZ][eE][rR][sS]$(?![\\s\\S])"
+            },
+            {
+              "pattern": "^[oO][tT][hH][eE][rR][sS]$(?![\\s\\S])"
+            },
+            {
+              "pattern": "^[rR][uU][nN][tT][iI][mM][eE]$(?![\\s\\S])"
+            },
+            {
+              "pattern": "^[sS][cC][hH][eE][dD][uU][lL][eE][rR][sS]$(?![\\s\\S])"
+            },
+            {
+              "pattern": "^[tT][aA][sS][kK]$(?![\\s\\S])"
+            },
+            {
+              "pattern": "^[vV][aA][lL][iI][dD][aA][tT][eE]$(?![\\s\\S])"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "task": {
+      "$ref": "#/definitions/component:task"
+    },
+    "datafactory": {
+      "$ref": "#/definitions/scope:datafactory"
+    },
+    "hook": {
+      "$ref": "#/definitions/scope:hook"
+    },
+    "loss": {
+      "$ref": "#/definitions/scope:loss"
+    },
+    "metric": {
+      "$ref": "#/definitions/scope:metric"
+    },
+    "model": {
+      "$ref": "#/definitions/scope:model"
+    },
+    "optimizers": {
+      "$ref": "#/definitions/scope:optimizers"
+    },
+    "others": {
+      "$ref": "#/definitions/scope:others"
+    },
+    "runtime": {
+      "$ref": "#/definitions/scope:runtime"
+    },
+    "schedulers": {
+      "$ref": "#/definitions/scope:schedulers"
+    },
+    "validate": {
+      "$ref": "#/definitions/scope:validate"
+    }
+  },
+  "patternProperties": {
+    "^[dD][aA][tT][aA][fF][aA][cC][tT][oO][rR][yY]$(?![\\s\\S])": {
+      "$ref": "#/definitions/scope:datafactory"
+    },
+    "^[hH][oO][oO][kK]$(?![\\s\\S])": {
+      "$ref": "#/definitions/scope:hook"
+    },
+    "^[lL][oO][sS][sS]$(?![\\s\\S])": {
+      "$ref": "#/definitions/scope:loss"
+    },
+    "^[mM][eE][tT][rR][iI][cC]$(?![\\s\\S])": {
+      "$ref": "#/definitions/scope:metric"
+    },
+    "^[mM][oO][dD][eE][lL]$(?![\\s\\S])": {
+      "$ref": "#/definitions/scope:model"
+    },
+    "^[oO][pP][tT][iI][mM][iI][zZ][eE][rR][sS]$(?![\\s\\S])": {
+      "$ref": "#/definitions/scope:optimizers"
+    },
+    "^[oO][tT][hH][eE][rR][sS]$(?![\\s\\S])": {
+      "$ref": "#/definitions/scope:others"
+    },
+    "^[rR][uU][nN][tT][iI][mM][eE]$(?![\\s\\S])": {
+      "$ref": "#/definitions/scope:runtime"
+    },
+    "^[sS][cC][hH][eE][dD][uU][lL][eE][rR][sS]$(?![\\s\\S])": {
+      "$ref": "#/definitions/scope:schedulers"
+    },
+    "^[vV][aA][lL][iI][dD][aA][tT][eE]$(?![\\s\\S])": {
+      "$ref": "#/definitions/scope:validate"
+    }
+  },
+  "required": [
+    "mate",
+    "task"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "component:task": {
+      "oneOf": [
+        {
+          "title": "batterylifeevaluate",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[bB][aA][tT][tT][eE][rR][yY][lL][iI][fF][eE][eE][vV][aA][lL][uU][aA][tT][eE]$(?![\\s\\S])",
+              "default": "batterylifeevaluate",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {},
+              "additionalProperties": false,
+              "propertyNames": {
+                "not": {
+                  "enum": [
+                    "context",
+                    "hook_manager"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "batterylifefinetune",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[bB][aA][tT][tT][eE][rR][yY][lL][iI][fF][eE][fF][iI][nN][eE][tT][uU][nN][eE]$(?![\\s\\S])",
+              "default": "batterylifefinetune",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {},
+              "additionalProperties": false,
+              "propertyNames": {
+                "not": {
+                  "enum": [
+                    "context",
+                    "hook_manager"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "batteryliferun",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[bB][aA][tT][tT][eE][rR][yY][lL][iI][fF][eE][rR][uU][nN]$(?![\\s\\S])",
+              "default": "batteryliferun",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {},
+              "additionalProperties": false,
+              "propertyNames": {
+                "not": {
+                  "enum": [
+                    "context",
+                    "hook_manager"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "lpft",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[lL][pP][fF][tT]$(?![\\s\\S])",
+              "default": "lpft",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "lp_epochs": {
+                  "description": "可省略，使用构造默认值。 默认值：10。",
+                  "default": 10
+                },
+                "ft_epochs": {
+                  "description": "可省略，使用构造默认值。 默认值：100。",
+                  "default": 100
+                }
+              },
+              "additionalProperties": false,
+              "propertyNames": {
+                "not": {
+                  "enum": [
+                    "context",
+                    "hook_manager"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "mytask",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[mM][yY][tT][aA][sS][kK]$(?![\\s\\S])",
+              "default": "mytask",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {},
+              "additionalProperties": false,
+              "propertyNames": {
+                "not": {
+                  "enum": [
+                    "context",
+                    "hook_manager"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "component:datafactory": {
+      "oneOf": [
+        {
+          "title": "batterylifedatasetfactory",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[bB][aA][tT][tT][eE][rR][yY][lL][iI][fF][eE][dD][aA][tT][aA][sS][eE][tT][fF][aA][cC][tT][oO][rR][yY]$(?![\\s\\S])",
+              "default": "batterylifedatasetfactory",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "dataset": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "eval_cycle_max": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "eval_cycle_min": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "root_path": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "seq_len": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "charge_discharge_len": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "early_cycle_threshold": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "weighted_loss": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "batch_size": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "num_workers": {
+                  "description": "可省略，使用构造默认值。 默认值：8。",
+                  "default": 8
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "dataset",
+                "eval_cycle_max",
+                "eval_cycle_min",
+                "root_path",
+                "seq_len",
+                "charge_discharge_len",
+                "early_cycle_threshold",
+                "weighted_loss",
+                "batch_size"
+              ]
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "params"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "batterylifexqdateset",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[bB][aA][tT][tT][eE][rR][yY][lL][iI][fF][eE][xX][qQ][dD][aA][tT][eE][sS][eE][tT]$(?![\\s\\S])",
+              "default": "batterylifexqdateset",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "dataset": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "batch_size": {
+                  "description": "可省略，使用构造默认值。 默认值：16。",
+                  "default": 16
+                },
+                "num_workers": {
+                  "description": "可省略，使用构造默认值。 默认值：0。",
+                  "default": 0
+                },
+                "early_cycle_threshold": {
+                  "description": "可省略，使用构造默认值。 默认值：100。",
+                  "default": 100
+                },
+                "root_path": {
+                  "description": "可省略，使用构造默认值。 默认值：\"datasets/batteryLife\"。",
+                  "default": "datasets/batteryLife"
+                },
+                "cache_dir": {
+                  "description": "可省略，使用构造默认值。 默认值：\"/data/BatteryLife_Cache/deeplatform_xq\"。",
+                  "default": "/data/BatteryLife_Cache/deeplatform_xq"
+                },
+                "weighted_loss": {
+                  "description": "可省略，使用构造默认值。 默认值：false。",
+                  "default": false
+                },
+                "log_eol": {
+                  "description": "可省略，使用构造默认值。 默认值：false。",
+                  "default": false
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "dataset"
+              ]
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "params"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scope:datafactory": {
+      "description": "一个组件字典或组件字典列表。",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/component:datafactory"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/component:datafactory"
+          }
+        }
+      ]
+    },
+    "component:hook": {
+      "oneOf": [
+        {
+          "title": "print_batch_log",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[pP][rR][iI][nN][tT]_[bB][aA][tT][cC][hH]_[lL][oO][gG]$(?![\\s\\S])",
+              "default": "print_batch_log",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "interval": {
+                  "description": "可省略，使用构造默认值。 默认值：200。",
+                  "default": 200
+                },
+                "priority": {
+                  "description": "可省略，使用构造默认值。 默认值：100。",
+                  "default": 100
+                },
+                "event": {
+                  "description": "可省略，使用构造默认值。 默认值：\"after_iter\"。",
+                  "default": "after_iter"
+                }
+              },
+              "additionalProperties": false
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "printend",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[pP][rR][iI][nN][tT][eE][nN][dD]$(?![\\s\\S])",
+              "default": "printend",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "priority": {
+                  "description": "可省略，使用构造默认值。 Python 类型标注：int（仅提示）。 默认值：0。",
+                  "default": 0
+                }
+              },
+              "additionalProperties": false
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "printstart",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[pP][rR][iI][nN][tT][sS][tT][aA][rR][tT]$(?![\\s\\S])",
+              "default": "printstart",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "priority": {
+                  "description": "可省略，使用构造默认值。 Python 类型标注：int（仅提示）。 默认值：0。",
+                  "default": 0
+                }
+              },
+              "additionalProperties": false
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "teacher_capture",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[tT][eE][aA][cC][hH][eE][rR]_[cC][aA][pP][tT][uU][rR][eE]$(?![\\s\\S])",
+              "default": "teacher_capture",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "model": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "pretrain_path": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "priority": {
+                  "description": "可省略，使用构造默认值。 默认值：1。",
+                  "default": 1
+                },
+                "event": {
+                  "description": "可省略，使用构造默认值。 默认值：\"before_iter\"。",
+                  "default": "before_iter"
+                },
+                "feature_layers": {
+                  "description": "可省略，使用构造默认值。 默认值：null。",
+                  "default": null
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "model",
+                "pretrain_path"
+              ]
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "params"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scope:hook": {
+      "description": "一个组件字典或组件字典列表。",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/component:hook"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/component:hook"
+          }
+        }
+      ]
+    },
+    "component:loss": {
+      "oneOf": [
+        {
+          "title": "kdregularization",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[kK][dD][rR][eE][gG][uU][lL][aA][rR][iI][zZ][aA][tT][iI][oO][nN]$(?![\\s\\S])",
+              "default": "kdregularization",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "teacher_capture": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "model": {
+                  "description": "可省略，使用构造默认值。 默认值：null。",
+                  "default": null
+                },
+                "lambda_kd": {
+                  "description": "可省略，使用构造默认值。 默认值：1.0。",
+                  "default": 1.0
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "teacher_capture"
+              ]
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "params"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "l1",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[lL]1$(?![\\s\\S])",
+              "default": "l1",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "l2sp",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[lL]2[sS][pP]$(?![\\s\\S])",
+              "default": "l2sp",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "pretrain_path": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "model": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "lambda_sp": {
+                  "description": "必填构造参数，无默认值。"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "pretrain_path",
+                "model",
+                "lambda_sp"
+              ]
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "params"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "mse",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[mM][sS][eE]$(?![\\s\\S])",
+              "default": "mse",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scope:loss": {
+      "description": "一个组件字典或组件字典列表。",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/component:loss"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/component:loss"
+          }
+        }
+      ]
+    },
+    "component:metric": {
+      "oneOf": [
+        {
+          "title": "accuracy",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[aA][cC][cC][uU][rR][aA][cC][yY]$(?![\\s\\S])",
+              "default": "accuracy",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "k": {
+                  "description": "必填构造参数，无默认值。 Python 类型标注：float（仅提示）。"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "k"
+              ]
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "params"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "mae",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[mM][aA][eE]$(?![\\s\\S])",
+              "default": "mae",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "mape",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[mM][aA][pP][eE]$(?![\\s\\S])",
+              "default": "mape",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "mse",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[mM][sS][eE]$(?![\\s\\S])",
+              "default": "mse",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "rmse",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[rR][mM][sS][eE]$(?![\\s\\S])",
+              "default": "rmse",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scope:metric": {
+      "description": "一个组件字典或组件字典列表。",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/component:metric"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/component:metric"
+          }
+        }
+      ]
+    },
+    "component:model": {
+      "oneOf": [
+        {
+          "title": "cpmlp",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[cC][pP][mM][lL][pP]$(?![\\s\\S])",
+              "default": "cpmlp",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "d_ff": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "d_model": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "charge_discharge_length": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "early_cycle_threshold": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "dropout": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "e_layers": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "d_layers": {
+                  "description": "必填构造参数，无默认值。"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "d_ff",
+                "d_model",
+                "charge_discharge_length",
+                "early_cycle_threshold",
+                "dropout",
+                "e_layers",
+                "d_layers"
+              ]
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "params"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "cptransformer",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[cC][pP][tT][rR][aA][nN][sS][fF][oO][rR][mM][eE][rR]$(?![\\s\\S])",
+              "default": "cptransformer",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "e_layers": {
+                  "description": "可省略，使用构造默认值。 默认值：6。",
+                  "default": 6
+                },
+                "d_layers": {
+                  "description": "可省略，使用构造默认值。 默认值：4。",
+                  "default": 4
+                },
+                "d_ff": {
+                  "description": "可省略，使用构造默认值。 默认值：256。",
+                  "default": 256
+                },
+                "d_model": {
+                  "description": "可省略，使用构造默认值。 默认值：128。",
+                  "default": 128
+                },
+                "n_heads": {
+                  "description": "可省略，使用构造默认值。 默认值：4。",
+                  "default": 4
+                },
+                "charge_discharge_length": {
+                  "description": "可省略，使用构造默认值。 默认值：300。",
+                  "default": 300
+                },
+                "early_cycle_threshold": {
+                  "description": "可省略，使用构造默认值。 默认值：100。",
+                  "default": 100
+                },
+                "dropout": {
+                  "description": "可省略，使用构造默认值。 默认值：0。",
+                  "default": 0
+                },
+                "factor": {
+                  "description": "可省略，使用构造默认值。 默认值：3。",
+                  "default": 3
+                },
+                "output_num": {
+                  "description": "可省略，使用构造默认值。 默认值：1。",
+                  "default": 1
+                },
+                "activation": {
+                  "description": "可省略，使用构造默认值。 默认值：\"relu\"。",
+                  "default": "relu"
+                }
+              },
+              "additionalProperties": false
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "externallinear",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[eE][xX][tT][eE][rR][nN][aA][lL][lL][iI][nN][eE][aA][rR]$(?![\\s\\S])",
+              "default": "externallinear",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "early_cycle_threshold": {
+                  "description": "可省略，使用构造默认值。 默认值：100。",
+                  "default": 100
+                },
+                "charge_discharge_length": {
+                  "description": "可省略，使用构造默认值。 默认值：300。",
+                  "default": 300
+                }
+              },
+              "additionalProperties": false
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "thcbatteryv2.6",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[tT][hH][cC][bB][aA][tT][tT][eE][rR][yY][vV]2\\.6$(?![\\s\\S])",
+              "default": "thcbatteryv2.6",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "datafactory": {
+                  "description": "必填构造参数，无默认值。"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "datafactory"
+              ]
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "params"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scope:model": {
+      "description": "一个组件字典或组件字典列表。",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/component:model"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/component:model"
+          }
+        }
+      ]
+    },
+    "component:optimizers": {
+      "oneOf": [
+        {
+          "title": "adambuilder",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[aA][dD][aA][mM][bB][uU][iI][lL][dD][eE][rR]$(?![\\s\\S])",
+              "default": "adambuilder",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "model": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "lr": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "used_parameters": {
+                  "description": "可省略，使用构造默认值。 Python 类型标注：list[str] | str | None（仅提示）。 默认值：null。",
+                  "default": null
+                },
+                "weight_decay": {
+                  "description": "可省略，使用构造默认值。 默认值：0。",
+                  "default": 0
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "model",
+                "lr"
+              ]
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "params"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scope:optimizers": {
+      "description": "一个组件字典或组件字典列表。",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/component:optimizers"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/component:optimizers"
+          }
+        }
+      ]
+    },
+    "component:others": {
+      "oneOf": [
+        {
+          "title": "earlystop",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[eE][aA][rR][lL][yY][sS][tT][oO][pP]$(?![\\s\\S])",
+              "default": "earlystop",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "enable": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "patience": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "least_epoch": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "monitor": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "which_is_better": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "verbose": {
+                  "description": "可省略，使用构造默认值。 默认值：true。",
+                  "default": true
+                },
+                "delta": {
+                  "description": "可省略，使用构造默认值。 默认值：0.0。",
+                  "default": 0.0
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "enable",
+                "patience",
+                "least_epoch",
+                "monitor",
+                "which_is_better"
+              ]
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "params"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scope:others": {
+      "description": "一个组件字典或组件字典列表。",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/component:others"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/component:others"
+          }
+        }
+      ]
+    },
+    "component:runtime": {
+      "oneOf": [
+        {
+          "title": "accelerator",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[aA][cC][cC][eE][lL][eE][rR][aA][tT][oO][rR]$(?![\\s\\S])",
+              "default": "accelerator",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "device": {
+                  "description": "必填构造参数，无默认值。"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "device"
+              ]
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "params"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scope:runtime": {
+      "description": "一个组件字典或组件字典列表。",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/component:runtime"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/component:runtime"
+          }
+        }
+      ]
+    },
+    "component:schedulers": {
+      "oneOf": [
+        {
+          "title": "cosineannealinglrbuilder",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[cC][oO][sS][iI][nN][eE][aA][nN][nN][eE][aA][lL][iI][nN][gG][lL][rR][bB][uU][iI][lL][dD][eE][rR]$(?![\\s\\S])",
+              "default": "cosineannealinglrbuilder",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "T_max": {
+                  "description": "可省略，使用构造默认值。 默认值：20。",
+                  "default": 20
+                },
+                "eta_min": {
+                  "description": "可省略，使用构造默认值。 默认值：1e-08。",
+                  "default": 1e-08
+                }
+              },
+              "additionalProperties": false
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "onecyclelrbuilder",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[oO][nN][eE][cC][yY][cC][lL][eE][lL][rR][bB][uU][iI][lL][dD][eE][rR]$(?![\\s\\S])",
+              "default": "onecyclelrbuilder",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "train_epochs": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "max_lr": {
+                  "description": "必填构造参数，无默认值。"
+                },
+                "pct_start": {
+                  "description": "可省略，使用构造默认值。 默认值：0.2。",
+                  "default": 0.2
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "train_epochs",
+                "max_lr"
+              ]
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "params"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scope:schedulers": {
+      "description": "一个组件字典或组件字典列表。",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/component:schedulers"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/component:schedulers"
+          }
+        }
+      ]
+    },
+    "component:validate": {
+      "oneOf": [
+        {
+          "title": "batterylifelogeolvalidate",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[bB][aA][tT][tT][eE][rR][yY][lL][iI][fF][eE][lL][oO][gG][eE][oO][lL][vV][aA][lL][iI][dD][aA][tT][eE]$(?![\\s\\S])",
+              "default": "batterylifelogeolvalidate",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "used_metric": {
+                  "description": "必填构造参数，无默认值。"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "used_metric"
+              ]
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "params"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "title": "batterylifevalidate",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "pattern": "^[bB][aA][tT][tT][eE][rR][yY][lL][iI][fF][eE][vV][aA][lL][iI][dD][aA][tT][eE]$(?![\\s\\S])",
+              "default": "batterylifevalidate",
+              "description": "已注册的组件类型，忽略大小写。"
+            },
+            "params": {
+              "type": "object",
+              "description": "构造参数；支持 @名称 引用。参数值类型和范围由组件检查。",
+              "properties": {
+                "used_metric": {
+                  "description": "必填构造参数，无默认值。"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "used_metric"
+              ]
+            },
+            "name": {
+              "description": "实例名称，区分大小写。省略或为 null 时：单组件取注册域名，列表项取 type。",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "not": {
+                    "enum": [
+                      "__experiment_path__",
+                      "_memory",
+                      "_scope",
+                      "task"
+                    ]
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "params"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scope:validate": {
+      "description": "一个组件字典或组件字典列表。",
+      "anyOf": [
+        {
+          "$ref": "#/definitions/component:validate"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/component:validate"
+          }
+        }
+      ]
+    }
+  }
+}

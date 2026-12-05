@@ -5,6 +5,7 @@ from contextlib import redirect_stdout
 import json
 import sys
 
+from core.config.json_schema import get_json_schema
 from core.register.catalog import (
     ComponentCatalogError, get_catalog, get_component_schema, list_scopes, list_types,
 )
@@ -20,6 +21,7 @@ def main(argv=None):
     params.add_argument('scope')
     params.add_argument('type')
     commands.add_parser('all', help='导出完整目录')
+    commands.add_parser('json-schema', help='导出用于 YAML 编辑器的标准 JSON Schema')
     args = parser.parse_args(argv)
     try:
         # 扫描执行注册模块时产生的 Python 输出进入 stderr，stdout 留给 JSON。
@@ -30,6 +32,8 @@ def main(argv=None):
                 result = list_types(args.scope)
             elif args.command == 'params':
                 result = get_component_schema(args.scope, args.type)
+            elif args.command == 'json-schema':
+                result = get_json_schema()
             else:
                 result = get_catalog()
     except (ComponentCatalogError, ImportError) as exc:

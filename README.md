@@ -236,6 +236,49 @@ python -m tools.component_catalog all > component_catalog.json
 命令成功返回 0，未知名称或组件自动扫描失败时向标准错误输出 JSON 错误并返回 1。
 自动扫描失败会报错，不会将部分注册结果伪装成完整目录。
 
+### YAML 的 JSON Schema 约束
+
+`schemas/deeplatform.schema.json` 是标准 JSON Schema（Draft 7），可直接约束 YAML 配置。
+它复用上面的注册目录，从当前组件构造签名生成；`core/config/schema.py` 则继续负责运行时解析与检查。
+
+以项目根目录打开 VS Code，并安装推荐的 **YAML（Red Hat）** 扩展后，
+`.vscode/settings.json` 会为 `configs/**/*.yaml` 和 `configs/**/*.yml` 关联此文件，
+提供字段补全、默认值提示和错误提示。
+悬停在参数名上可查看具体构造默认值，输入参数值时可用 `Ctrl+Space` 获取默认值补全。
+没有构造默认值的参数显示“必填构造参数，无默认值”；默认值提示不会覆盖 YAML 中已填写的值。
+其他目录的配置可以在首行添加注释，路径相对该 YAML 文件：
+
+```yaml
+# yaml-language-server: $schema=../schemas/deeplatform.schema.json
+```
+
+使用注释或编辑器设置关联，不要给实验配置添加顶层 `$schema` 字段，框架会将它当成未知注册域。
+
+约束包括：
+
+- 顶层必须有 `mate`、`task`，其他键为已注册组件域；组件域支持单个字典或字典列表。
+- 组件只允许 `type`、`name`、`params`；`task` 只允许 `type`、`params`。
+- `type` 必填并属于对应注册域，注册域和类型名称忽略大小写。
+- `params` 必须为字典；根据所选 `type` 检查必填构造参数、未知参数，保留 `**kwargs` 的扩展能力。
+  组件没有必填参数时可省略 `params`，不允许将它设为 `null`。
+- `task` 的 Context 与 `hook_manager` 由框架注入，不能手动填写对应参数。
+- `mate.seed` 为 0 到 2**32 - 1 的整数，`mate.experiment` 为非空字符串；其余元数据可扩展。
+
+构造函数默认值和类型标注仅用于提示，不猜测参数值类型或执行转换，因此 `"@model"`、
+`"@lr"` 及嵌套引用仍可正常填写。`@引用` 是否存在、名称是否重复、依赖是否成环、
+YAML 重复键和组件业务规则仍以运行时检查为准；Schema 通过不等于实验一定能运行。
+
+新增、上传组件或修改构造参数后，在项目 Python 环境中重新生成并提交文件：
+
+```bash
+python -m tools.component_catalog json-schema > schemas/deeplatform.schema.json
+```
+
+生成过程扫描注册模块，不创建组件实例或启动训练。也可以调用
+`core.config.json_schema.get_json_schema()` 获取同样的标准 Schema 字典。
+相关验证测试使用可选开发依赖 `jsonschema`（`python -m pip install jsonschema`）；
+编辑器使用已生成的文件不需要安装该 Python 依赖，训练入口也没有增加这一依赖。
+
 运行测试：
 
 ```bash
